@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Something For You</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background: linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+padding:40px;
+overflow:hidden;
+}
+
+img{
+width:220px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#yes{background:#22c55e;color:white;}
+#no{background:#ef4444;color:white;}
+
+#question{
+display:none;
+margin-top:30px;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation: float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Hey NAVYA 👋</h1>
+
+<p>I made something small for you 😌</p>
+
+<img src="heart attack.png">
+
+<h2>Small question first</h2>
+
+<p>What is my favourite color?</p>
+
+<button onclick="check('blue')">Blue</button>
+<button onclick="check('black')">Black</button>
+<button onclick="check('pink')">Pink</button>
+<button onclick="check('red')">Red</button>
+
+<div id="question">
+
+<h2>You got it 😄</h2>
+
+<p>
+I enjoy talking to you a lot and you make my days better.
+</p>
+
+<h2>Would you like to go out with me sometime? ❤️</h2>
+
+<button id="yes" onclick="yes()">Yes</button>
+<button id="no" onclick="move()">No</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+function check(answer){
+
+if(answer=="black"){  // change correct answer if needed
+document.getElementById("question").style.display="block";
+}else{
+alert("Nope 😄 try again");
+}
+
+}
+
+function move(){
+let btn=document.getElementById("no");
+
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+function yes(){
+document.getElementById("msg").innerHTML="You just made me the happiest person today ❤️";
+}
+
+/* HEART ANIMATION */
+
+function createHeart(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
